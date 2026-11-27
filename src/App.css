@@ -28,7 +28,7 @@ body {
     display: flex;
 }
 
-.createForm > input {
+.createForm>input {
     outline: none;
     border: none;
     background: none;
@@ -38,7 +38,7 @@ body {
     padding-left: 10px;
 }
 
-.createForm > button {
+.createForm>button {
     background-color: blue;
     color: white;
     border: none;
@@ -57,12 +57,13 @@ body {
     align-items: center;
 }
 
-.todo > p {
+.todo>p {
     cursor: pointer;
 }
 
 .completed {
-    opacity: 0.4;    /* 顏色變淡 */
+    opacity: 0.4;
+    /* 顏色變淡 */
     text-decoration: line-through 3px black;
 }
 

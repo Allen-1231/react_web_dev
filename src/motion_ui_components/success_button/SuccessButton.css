@@ -1,0 +1,15 @@
+.success-button {
+    display: flex;
+    justify-content: center;
+}
+
+.success_btn {
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+.success_btn:hover {
+    background-color: #092268;
+    color: #c3d2e0;
+}
