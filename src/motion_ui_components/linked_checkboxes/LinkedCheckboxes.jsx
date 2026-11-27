@@ -2,12 +2,22 @@ import { useState, useEffect } from "react";
 import { motion, useSpring, useTransform } from "motion/react";
 import "./LinkedCheckboxes.css";
 
+// 隨比例改變顏色
+// progress 0~1 → 回傳漸層的深色端與亮色端（色相連續變化）
+function getHeaderColors(progress) {
+  const hue = 225 - progress * 70; // 225（藍紫）→ 155（綠）
+  return {
+    from: `hsl(${hue}, 48%, 28%)`,        // 左上：深
+    to: `hsl(${hue - 12}, 55%, 48%)`,     // 右下：亮，色相再偏一點更有層次
+  };
+}
+
 const INITIAL_ITEMS = [
   { id: 1, text: "建立 Design Tokens", done: false },
   { id: 2, text: "完成 UI Components", done: false },
   { id: 3, text: "設計互動動畫", done: false },
   { id: 4, text: "驗收 Prototype", done: false },
-  { id: 5, text: "準備上線", done: false }
+  { id: 5, text: "準備上線", done: false },
 ];
 
 const RADIUS = 34;
@@ -36,7 +46,7 @@ export default function LinkedCheckboxes() {
   // 由 items 算出來的值，不需要另外存 state
   const doneCount = items.filter((item) => item.done).length;
   const progress = doneCount / items.length; // 0 ~ 1
-  const allDone = progress === 1;
+  const { from, to } = getHeaderColors(progress);
 
   // 百分比數字用彈簧動畫，數字會滾動而不是瞬間跳
   const percent = useSpring(progress * 100, { stiffness: 120, damping: 20 });
@@ -59,7 +69,8 @@ export default function LinkedCheckboxes() {
       {/* 上方進度區 */}
       <motion.header
         className="linked-checkboxes-header"
-        animate={{ backgroundColor: allDone ? "#16a34a" : "#2f7d95" }}
+        animate={{ "--grad-from": from, "--grad-to": to }}
+        initial={false}
         transition={{ duration: 0.5 }}
       >
         <div>

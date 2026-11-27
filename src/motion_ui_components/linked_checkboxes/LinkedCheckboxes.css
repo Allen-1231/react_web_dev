@@ -8,6 +8,7 @@
 }
 
 .linked-checkboxes-header {
+    background: linear-gradient(135deg, var(--grad-from), var(--grad-to));
     display: flex;
     align-items: center;
     justify-content: space-between;
