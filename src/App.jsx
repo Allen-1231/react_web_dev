@@ -8,8 +8,8 @@ function App() {
   return (
     <>
       {/* <TodoWrapper /> */}
-      {/* <SuccessButton /> */}
-      <LinkedCheckboxes />
+      <SuccessButton />
+      {/* <LinkedCheckboxes /> */}
 
     </>
   );

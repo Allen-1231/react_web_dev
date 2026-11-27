@@ -1,15 +1,48 @@
 .success-button {
     display: flex;
     justify-content: center;
+    width: 100%;
+    padding: 24px 0;
+    /* 留空間讓粒子飛出去不被切到 */
+}
+
+/* 粒子與按鈕的共同定位層，高度與按鈕一致 */
+.success-button-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
 }
 
 .success_btn {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
     border: none;
     outline: none;
+    color: white;
+    font-size: 16px;
+    white-space: nowrap;
     cursor: pointer;
 }
 
-.success_btn:hover {
-    background-color: #092268;
-    color: #c3d2e0;
+.success_btn:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* 粒子：固定在 stage 正中心，再由 x / y 動畫往外飛 */
+.success-particle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -3px 0 0 -3px;
+    /* 粗略置中，不同大小的誤差肉眼看不出來 */
+    border-radius: 50%;
+    pointer-events: none;
+    /* 不擋住按鈕的點擊 */
 }
